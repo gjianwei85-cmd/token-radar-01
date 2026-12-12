@@ -1,0 +1,34 @@
+{
+  "log": {
+    "level": "info"
+  },
+  "inbounds": [
+    {
+      "type": "vless",
+      "tag": "vless-in",
+      "listen": "0.0.0.0",
+      "listen_port": 8080,
+      "users": [
+        {
+          "uuid": "59b13de1-6c8a-4be7-888a-66bd5882b7a0"
+        }
+      ],
+      "transport": {
+        "type": "ws",
+        "path": "/ws-usque2"
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "socks",
+      "tag": "warp",
+      "server": "127.0.0.1",
+      "server_port": 1080,
+      "version": "5"
+    }
+  ],
+  "route": {
+    "final": "warp"
+  }
+}
